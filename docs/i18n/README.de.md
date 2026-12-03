@@ -1,3 +1,7 @@
+> **Dateiname** `README.de.md`<br>
+> **Vollständiger Pfad** `E:\RAM TaskMan\docs\i18n\README.de.md`<br>
+> **Pfad relativ zum Stammverzeichnis des Repositorys** `docs/i18n/README.de.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ Es gibt auch ein experimentelles macOS-Backend. Da wir keinen Mac haben, haben w
 
 [Dokumentation](../README.md) · [Mitwirken](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Systemspeicher im Windows-Terminal](../images/dashboard-windows.png)
 
-*Echte Textual-Oberfläche unter Linux mit synthetischen Daten. Das Titelbild zeigt einen Ausschnitt von Übersicht und Tabelle; die gezeigte Oberfläche ist englisch.*
+*Das Dashboard zeigt den gesamten, belegten und verfügbaren Arbeitsspeicher. Die Bildschirmfotos zeigen die englische Oberfläche.*
 
 ## Starten
 
@@ -47,9 +51,9 @@ Die Übersicht startet mit `./run.sh --language de` (Windows: `.\run.cmd --langu
 
 ## Einblicke
 
-![Full diagnostics](../images/full-diagnostics.png)
+![Integrierte Hilfe mit Erläuterungen zu den Speicherwerten](../images/help-windows.png)
 
-[Galerie](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*Drücke im Monitor `?`, um die Erläuterungen zu den Speicherwerten zu öffnen.*
 
 ## RAM-Wert und monatliche Aufteilung
 
@@ -80,3 +84,7 @@ Danke an Scott Hanselman und GPU Taskman für die Inspiration. ramtaskman verwen
 Übersetzungen mit KI-Unterstützung erstellt. Korrekturen durch Übersetzer und Muttersprachler sind willkommen.
 
 [Vollständige technische Anleitung (Englisch)](../guida.md) · [MIT-Lizenz; ursprüngliches Copyright bleibt erhalten.](../../LICENSE)
+
+> **Dateiname** `README.de.md`<br>
+> **Vollständiger Pfad** `E:\RAM TaskMan\docs\i18n\README.de.md`<br>
+> **Pfad relativ zum Stammverzeichnis des Repositorys** `docs/i18n/README.de.md`

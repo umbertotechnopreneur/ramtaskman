@@ -1,3 +1,7 @@
+> **文件名** `README.zh.md`<br>
+> **完整路径** `E:\RAM TaskMan\docs\i18n\README.zh.md`<br>
+> **相对于仓库根目录的路径** `docs/i18n/README.zh.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ ramtaskman 是一款在 Linux 和 Windows 上开发和测试的实验性内存�
 
 [文档](../README.md) · [参与贡献](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Windows 终端中的系统内存面板](../images/dashboard-windows.png)
 
-*在 Linux 上使用合成数据捕获的真实 Textual 界面。封面截取了概览和表格；示例界面使用英语。*
+*面板显示内存总量、已用内存和可用内存。截图中的界面为英文。*
 
 ## 开始使用
 
@@ -47,9 +51,9 @@ cd ramtaskman
 
 ## 界面一览
 
-![Full diagnostics](../images/full-diagnostics.png)
+![解释各项内存指标的内置帮助](../images/help-windows.png)
 
-[图片库](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*在监视器中按 `?` 即可查看各项内存指标的含义。*
 
 ## RAM 价值与每月分摊
 
@@ -80,3 +84,7 @@ Linux 在可读取时提供 PSS 和每进程交换空间；Windows 和实验性 
 翻译由 AI 辅助完成，欢迎翻译人员和母语使用者提出修正。
 
 [完整技术指南（英语）](../guida.md) · [MIT 许可证；保留原始版权声明。](../../LICENSE)
+
+> **文件名** `README.zh.md`<br>
+> **完整路径** `E:\RAM TaskMan\docs\i18n\README.zh.md`<br>
+> **相对于仓库根目录的路径** `docs/i18n/README.zh.md`

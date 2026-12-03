@@ -1,3 +1,7 @@
+> **Nombre del archivo** `README.es.md`<br>
+> **Ruta completa** `E:\RAM TaskMan\docs\i18n\README.es.md`<br>
+> **Ruta relativa a la raíz del repositorio** `docs/i18n/README.es.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ También hay un backend experimental para macOS. No tenemos un Mac, así que no 
 
 [Documentación](../README.md) · [Contribuir](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Panel de memoria del sistema en la terminal de Windows](../images/dashboard-windows.png)
 
-*Interfaz Textual real capturada en Linux con datos sintéticos. La portada muestra un recorte del panel y la tabla; la interfaz presentada está en inglés.*
+*El panel muestra la RAM total, usada y disponible. Las capturas muestran la interfaz en inglés.*
 
 ## Cómo empezar
 
@@ -47,9 +51,9 @@ Inicia la pantalla principal con `./run.sh --language es` (Windows: `.\run.cmd -
 
 ## Un vistazo al interior
 
-![Full diagnostics](../images/full-diagnostics.png)
+![Ayuda integrada con las definiciones de los contadores de memoria](../images/help-windows.png)
 
-[Galería](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*Pulsa `?` en el monitor para consultar qué mide cada contador.*
 
 ## Valor de la RAM y reparto mensual
 
@@ -80,3 +84,7 @@ Gracias a Scott Hanselman y a GPU Taskman por la inspiración. ramtaskman reutil
 Traducciones realizadas con ayuda de IA. Se agradecen las correcciones de traductores y hablantes nativos.
 
 [Guía técnica completa (inglés)](../guida.md) · [Licencia MIT; se conserva el copyright original.](../../LICENSE)
+
+> **Nombre del archivo** `README.es.md`<br>
+> **Ruta completa** `E:\RAM TaskMan\docs\i18n\README.es.md`<br>
+> **Ruta relativa a la raíz del repositorio** `docs/i18n/README.es.md`

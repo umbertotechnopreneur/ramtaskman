@@ -1,3 +1,7 @@
+> **ファイル名** `README.ja.md`<br>
+> **フルパス** `E:\RAM TaskMan\docs\i18n\README.ja.md`<br>
+> **リポジトリのルートからの相対パス** `docs/i18n/README.ja.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ ramtaskmanはLinuxとWindowsで開発・テストしている実験的なメモ�
 
 [ドキュメント](../README.md) · [貢献する](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Windows のターミナルに表示されたシステムメモリのパネル](../images/dashboard-windows.png)
 
-*Linux上で合成データを使って撮影した実際のTextual画面です。表紙はダッシュボードと表の一部を切り出しており、表示例の言語は英語です。*
+*メモリの合計、使用量、利用可能な容量を確認できます。画面は英語表示です。*
 
 ## 使い始める
 
@@ -47,9 +51,9 @@ WindowsではプロジェクトフォルダーのWindows Terminalから実行し
 
 ## 画面を見る
 
-![Full diagnostics](../images/full-diagnostics.png)
+![メモリ指標の定義を示すヘルプ画面](../images/help-windows.png)
 
-[ギャラリー](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*モニターで `?` を押すと、各指標の意味を確認できます。*
 
 ## RAMの価値と月ごとの配分
 
@@ -80,3 +84,7 @@ Linuxでは読み取り可能な場合にPSSとプロセス別スワップを提
 翻訳はAIの支援を受けて作成しました。翻訳者や母語話者による修正を歓迎します。
 
 [技術ガイド全文（英語）](../guida.md) · [MITライセンス。元の著作権表示を保持しています。](../../LICENSE)
+
+> **ファイル名** `README.ja.md`<br>
+> **フルパス** `E:\RAM TaskMan\docs\i18n\README.ja.md`<br>
+> **リポジトリのルートからの相対パス** `docs/i18n/README.ja.md`

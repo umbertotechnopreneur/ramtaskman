@@ -1,3 +1,7 @@
+> **Nom du fichier** `README.fr.md`<br>
+> **Chemin complet** `E:\RAM TaskMan\docs\i18n\README.fr.md`<br>
+> **Chemin relatif à la racine du dépôt** `docs/i18n/README.fr.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ Il existe aussi un backend macOS expérimental. Nous n'avons pas de Mac, nous ne
 
 [Documentation](../README.md) · [Contribuer](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Panneau de la mémoire système dans le terminal Windows](../images/dashboard-windows.png)
 
-*Interface Textual réelle capturée sous Linux avec des données fictives. La couverture montre un extrait du tableau de bord et de la table ; l’interface présentée est en anglais.*
+*Le tableau de bord indique la RAM totale, utilisée et disponible. Les captures montrent l’interface en anglais.*
 
 ## Démarrage
 
@@ -47,9 +51,9 @@ Lancez le tableau de bord avec `./run.sh --language fr` (Windows : `.\run.cmd --
 
 ## En images
 
-![Full diagnostics](../images/full-diagnostics.png)
+![Aide intégrée sur les compteurs de mémoire](../images/help-windows.png)
 
-[Galerie](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*Appuyez sur `?` dans le moniteur pour savoir ce que mesure chaque compteur.*
 
 ## Valeur de la RAM et répartition mensuelle
 
@@ -80,3 +84,7 @@ Merci à Scott Hanselman et à GPU Taskman pour leur inspiration. ramtaskman ré
 Traductions réalisées avec l’aide de l’IA. Les corrections des traducteurs et locuteurs natifs sont les bienvenues.
 
 [Guide technique complet (anglais)](../guida.md) · [Licence MIT ; copyright original conservé.](../../LICENSE)
+
+> **Nom du fichier** `README.fr.md`<br>
+> **Chemin complet** `E:\RAM TaskMan\docs\i18n\README.fr.md`<br>
+> **Chemin relatif à la racine du dépôt** `docs/i18n/README.fr.md`

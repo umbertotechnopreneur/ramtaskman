@@ -1,3 +1,7 @@
+> **Tên tệp** `README.vi.md`<br>
+> **Đường dẫn đầy đủ** `E:\RAM TaskMan\docs\i18n\README.vi.md`<br>
+> **Đường dẫn tương đối từ thư mục gốc của kho mã** `docs/i18n/README.vi.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ Dự án cũng có backend macOS thử nghiệm. Chúng tôi không có máy Mac
 
 [Tài liệu](../README.md) · [Đóng góp](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Bảng RAM hệ thống trong cửa sổ dòng lệnh Windows](../images/dashboard-windows.png)
 
-*Giao diện Textual thực được chụp trên Linux với dữ liệu giả lập. Ảnh bìa trích phần tổng quan và bảng; giao diện minh họa dùng tiếng Anh.*
+*Bảng điều khiển hiển thị tổng dung lượng RAM, dung lượng đang dùng và dung lượng còn khả dụng. Các ảnh chụp dùng giao diện tiếng Anh.*
 
 ## Bắt đầu
 
@@ -47,9 +51,9 @@ Chạy bảng điều khiển bằng `./run.sh --language vi` (Windows: `.\run.c
 
 ## Xem bên trong
 
-![Full diagnostics](../images/full-diagnostics.png)
+![Màn hình trợ giúp giải thích các chỉ số bộ nhớ](../images/help-windows.png)
 
-[Thư viện hình ảnh](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*Nhấn `?` trong màn hình theo dõi để xem ý nghĩa của từng chỉ số bộ nhớ.*
 
 ## Giá trị RAM và phân bổ theo tháng
 
@@ -80,3 +84,7 @@ Xin cảm ơn Scott Hanselman và GPU Taskman vì nguồn cảm hứng. ramtaskm
 Bản dịch được thực hiện với sự hỗ trợ của AI. Rất hoan nghênh góp ý từ dịch giả và người bản ngữ.
 
 [Hướng dẫn kỹ thuật đầy đủ (tiếng Anh)](../guida.md) · [Giấy phép MIT; giữ nguyên bản quyền gốc.](../../LICENSE)
+
+> **Tên tệp** `README.vi.md`<br>
+> **Đường dẫn đầy đủ** `E:\RAM TaskMan\docs\i18n\README.vi.md`<br>
+> **Đường dẫn tương đối từ thư mục gốc của kho mã** `docs/i18n/README.vi.md`

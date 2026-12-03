@@ -1,3 +1,7 @@
+> **파일 이름** `README.ko.md`<br>
+> **전체 경로** `E:\RAM TaskMan\docs\i18n\README.ko.md`<br>
+> **저장소 루트 기준 상대 경로** `docs/i18n/README.ko.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ ramtaskman은 Linux와 Windows에서 개발하고 테스트하는 실험적인 �
 
 [문서](../README.md) · [기여하기](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Windows 터미널의 시스템 메모리 패널](../images/dashboard-windows.png)
 
-*Linux에서 합성 데이터로 캡처한 실제 Textual 화면입니다. 표지는 대시보드와 표의 일부이며, 예시 인터페이스는 영어입니다.*
+*대시보드에서 전체 RAM 용량, 사용 중인 용량, 사용 가능한 용량을 확인할 수 있습니다. 화면은 영어로 표시되어 있습니다.*
 
 ## 시작하기
 
@@ -47,9 +51,9 @@ Windows Terminal에서 프로젝트 폴더로 이동한 후 실행하세요:
 
 ## 화면 살펴보기
 
-![Full diagnostics](../images/full-diagnostics.png)
+![메모리 지표의 뜻을 설명하는 내장 도움말](../images/help-windows.png)
 
-[이미지 모음](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*모니터에서 `?`를 누르면 각 메모리 지표의 뜻을 확인할 수 있습니다.*
 
 ## RAM 가치와 월별 배분
 
@@ -80,3 +84,7 @@ Linux는 읽을 수 있을 때 PSS와 프로세스별 스왑을 제공합니다.
 번역은 AI의 도움으로 작성했습니다. 번역가와 원어민의 수정 제안을 환영합니다.
 
 [전체 기술 가이드(영어)](../guida.md) · [MIT 라이선스, 원본 저작권 유지.](../../LICENSE)
+
+> **파일 이름** `README.ko.md`<br>
+> **전체 경로** `E:\RAM TaskMan\docs\i18n\README.ko.md`<br>
+> **저장소 루트 기준 상대 경로** `docs/i18n/README.ko.md`

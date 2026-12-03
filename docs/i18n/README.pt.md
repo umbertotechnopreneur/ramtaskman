@@ -1,3 +1,7 @@
+> **Nome do arquivo** `README.pt.md`<br>
+> **Caminho completo** `E:\RAM TaskMan\docs\i18n\README.pt.md`<br>
+> **Caminho relativo à raiz do repositório** `docs/i18n/README.pt.md`
+
 # ramtaskman
 
 [Italiano](README.it.md) · [English](../../README.md) · [中文（简体）](README.zh.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [日本語](README.ja.md)
@@ -10,9 +14,9 @@ Também existe um backend experimental para macOS. Não temos um Mac, por isso a
 
 [Documentação](../README.md) · [Contribuir](../../CONTRIBUTING.md) · [MIT](../../LICENSE)
 
-![ramtaskman](../images/cover.png)
+![Painel de memória do sistema no terminal do Windows](../images/dashboard-windows.png)
 
-*Interface Textual real capturada no Linux com dados sintéticos. A capa mostra um recorte do painel e da tabela; a interface apresentada está em inglês.*
+*O painel mostra a RAM total, usada e disponível. As capturas mostram a interface em inglês.*
 
 ## Como começar
 
@@ -47,9 +51,9 @@ Abra a tela principal com `./run.sh --language pt` (Windows: `.\run.cmd --langua
 
 ## Por dentro
 
-![Full diagnostics](../images/full-diagnostics.png)
+![Ajuda integrada com as definições dos contadores de memória](../images/help-windows.png)
 
-[Galeria](../images/README.md) · [A/B](../images/regions-comparison.png) · [10 languages](../images/multilingual.png)
+*Pressione `?` no monitor para consultar o que cada contador mede.*
 
 ## Valor da RAM e divisão mensal
 
@@ -80,3 +84,7 @@ Obrigado a Scott Hanselman e ao GPU Taskman pela inspiração. ramtaskman reutil
 Traduções preparadas com ajuda de IA. Correções de tradutores e falantes nativos são bem-vindas.
 
 [Guia técnico completo (inglês)](../guida.md) · [Licença MIT; copyright original preservado.](../../LICENSE)
+
+> **Nome do arquivo** `README.pt.md`<br>
+> **Caminho completo** `E:\RAM TaskMan\docs\i18n\README.pt.md`<br>
+> **Caminho relativo à raiz do repositório** `docs/i18n/README.pt.md`

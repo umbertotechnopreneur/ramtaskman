@@ -75,6 +75,16 @@ ramtaskman --language en --ram-price 320 --ram-currency EUR --ram-months 36
 The estimate uses PSS on Linux and USS on Windows, relative to the RAM capacity
 visible to the OS. Omit `--ram-months` for the full hardware value. [Formula and capacity options](docs/guida.md#ram-value-and-monthly-allocation)
 
+## RAM and GPU on stacked displays
+
+GPU Taskman runs on the upper monitor and RAM TaskMan on the lower one.
+Open either workstation photo at full resolution.
+
+<p align="center">
+  <a href="docs/images/workstation-green.jpg"><img src="docs/images/workstation-green.jpg" alt="GPU Taskman above RAM TaskMan on a workstation with green lighting" width="48%"></a>
+  <a href="docs/images/workstation-violet.jpg"><img src="docs/images/workstation-violet.jpg" alt="GPU Taskman above RAM TaskMan on a workstation with violet lighting" width="48%"></a>
+</p>
+
 ## Credits and license
 
 ramtaskman adapts parts of the terminal UI from Scott Hanselman's **GPU Taskman**.

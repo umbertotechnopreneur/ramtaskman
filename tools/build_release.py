@@ -8,12 +8,14 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
 import sysconfig
 import tempfile
 import tomllib
+from urllib.parse import urlsplit
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +42,43 @@ def smoke(executable, version):
             if '--json' in args:
                 report = json.loads(result.stdout)
                 assert report['measurement_attempted'] <= 2 and 'ram_valuation' in report
+
+
+def stage_bundle_docs(bundle: Path) -> None:
+    bundled_docs = ('README.md', 'THIRD_PARTY_NOTICES.md')
+    bundled_files = (
+        'LICENSE',
+        'docs/images/dashboard-windows.png', 'docs/images/help-windows.png',
+    )
+    for name in bundled_files:
+        destination = bundle / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, destination)
+    shutil.copyfile(ROOT / 'packaging/PORTABLE.md', bundle / 'START_HERE.md')
+
+    # Keep local content usable offline and link to the matching GitHub docs on releases.
+    ref = os.environ.get('GITHUB_REF_NAME') if os.environ.get('GITHUB_REF_TYPE') == 'tag' else None
+    repository_files = f'https://github.com/umbertotechnopreneur/ramtaskman/blob/{ref or "main"}/'
+    local_aliases = {
+        'packaging/PORTABLE.md': 'START_HERE.md',
+        'docs/images/VIBEWARE_LICENSE.txt': 'licenses/VIBEWARE_LICENSE.txt',
+    }
+
+    def bundle_link(match: re.Match[str]) -> str:
+        target = match[0]
+        url = urlsplit(target)
+        if url.scheme or url.netloc or not url.path:
+            return target
+        if url.path in local_aliases:
+            return local_aliases[url.path] + target[len(url.path):]
+        if url.path in bundled_files or url.path in bundled_docs:
+            return target
+        return repository_files + target
+
+    for name in bundled_docs:
+        markdown = (ROOT / name).read_text(encoding='utf-8')
+        markdown = re.sub(r'(?<=\]\()[^\s)]+(?=\))', bundle_link, markdown)
+        (bundle / name).write_text(markdown, encoding='utf-8')
 
 
 def collect_licenses(bundle):
@@ -89,9 +128,7 @@ def build():
          '--recursive-copy-metadata', 'ramtaskman', ROOT / 'tools/release_entry.py'], cwd=ROOT, env=env)
     bundle = work / 'dist/ramtaskman'
     executable = bundle / ('ramtaskman.exe' if os.name == 'nt' else 'ramtaskman')
-    for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md'):
-        shutil.copyfile(ROOT / name, bundle / name)
-    shutil.copyfile(ROOT / 'packaging/PORTABLE.md', bundle / 'START_HERE.md')
+    stage_bundle_docs(bundle)
     collect_licenses(bundle)
     shutil.copyfile(ROOT / 'assets/ramtaskman.png', bundle / 'ramtaskman.png')
     archive = output / f'ramtaskman-{version}-{system}-x64-portable.zip'

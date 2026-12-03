@@ -1,5 +1,5 @@
 > **File name** `CHANGELOG.md`<br>
-> **Full path** `E:\ramtaskman\CHANGELOG.md`<br>
+> **Full path** `E:\RAM TaskMan\CHANGELOG.md`<br>
 > **Relative to the repository root** `CHANGELOG.md`
 
 # Changelog
@@ -15,6 +15,16 @@
 - Added seven-day support diagnostics in About and localized the RAM valuation
   options and error messages.
 - Stabilized the A/B comparison close test on Windows.
+- Fixed stale inspector details and filter counts after a failed scan. The
+  dashboard shows the error until the next successful sample.
+- Sampling backoff now distinguishes permission denials from unavailable
+  counters and still retries slow reads after a delay.
+- Memory sorting evaluates the selected metric once per row and keeps zero-byte
+  readings ahead of missing values.
+- Shortened the READMEs and added screenshots of the running Windows dashboard
+  and built-in help.
+- Included both screenshots in the native packages and fixed the packaged
+  README links to the start guide, translations and documentation.
 
 ## 0.1.0 — November 17, 2026
 
@@ -57,5 +67,5 @@ The README and development plan record measurement, compatibility and verificati
 status and limitations. Version 0.1.0 is experimental.
 
 > **File name** `CHANGELOG.md`<br>
-> **Full path** `E:\ramtaskman\CHANGELOG.md`<br>
+> **Full path** `E:\RAM TaskMan\CHANGELOG.md`<br>
 > **Relative to the repository root** `CHANGELOG.md`

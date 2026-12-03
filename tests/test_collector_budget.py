@@ -170,6 +170,23 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(fourth.processes[0].rss, 1)
         self.assertEqual(fourth.processes[0].started_at, 999.)
 
+    def test_backoff_ignores_diagnostic_wording(self):
+        class BackendWithReadStatus(Backend):
+            def read_metrics(self, proc, row):
+                self.attempts.append(proc.pid)
+                row.measurement_access_denied = proc.pid == 1
+                row.reason = 'Read blocked' if row.measurement_access_denied else 'accesso negato'
+                return row
+
+        backend = BackendWithReadStatus()
+        collector = Collector(backend=backend, max_measurements=2, measurement_backoff=True)
+        with patch('ramtaskman.collector.time.monotonic', return_value=0):
+            self.sample(collector, count=2)
+            self.sample(collector, count=2)
+            third = self.sample(collector, count=2)
+        self.assertEqual(third.measurement_attempted, 1)
+        self.assertEqual(backend.attempts, [1, 2, 1, 2, 2])
+
     def test_backoff_never_exceeds_eight_wait_cycles_and_fast_read_resets(self):
         collector = Collector(backend=Backend(), max_measurements=1, measurement_backoff=True)
         key = (1, 2.)
@@ -275,6 +292,13 @@ class PriorityUITests(unittest.IsolatedAsyncioTestCase):
             selected = app.rows[app.selected_key]
             self.assertEqual(collector._priority_key, (selected.pid, selected.started_at))
             await pilot.press('down')
+            await pilot.pause()
+            selected = app.rows[app.selected_key]
+            self.assertEqual(collector._priority_key, (selected.pid, selected.started_at))
+            app.show_error('sample unavailable')
+            await pilot.pause()
+            self.assertIsNone(collector._priority_key)
+            app.apply(fixture())
             await pilot.pause()
             selected = app.rows[app.selected_key]
             self.assertEqual(collector._priority_key, (selected.pid, selected.started_at))

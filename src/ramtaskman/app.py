@@ -231,10 +231,17 @@ class RamTaskManager(App):
         self.rows.clear()
         self.selected_key = None
         self.query_one('#procs', DataTable).clear()
+        if isinstance(self.collector, Collector) and self.collector.selected_priority:
+            self.collector.set_priority(None)
+        self.sub_title = ''
+        inspector = self.query_one('#inspector', Static)
+        inspector.border_title = self.tr('inspector')
+        inspector.border_subtitle = ''
         for history in self.histories.values():
             history.append(None)
-        for widget in ('device', 'system', 'charts', 'inspector'):
-            self.query_one(f'#{widget}', Static).update(Text(self.tr('sample_error', reason=localize(reason, self.language)), style='yellow'))
+        error = self.tr('sample_error', reason=localize(reason, self.language))
+        for widget in ('device', 'system', 'charts', 'inspector', 'filter-status'):
+            self.query_one(f'#{widget}', Static).update(Text(error, style='yellow'))
 
     def apply(self, snap: Snapshot) -> None:
         if self.paused:
@@ -393,8 +400,16 @@ class RamTaskManager(App):
         rows = [row for row in rows if self.row_filter.matches(row, self.snap.unsupported)]
         matching = len(rows)
         metric = self.SORTS[self.sort_idx]
-        rows = sorted(rows, key=lambda r: (r.name.lower(), r.key) if metric == 'name' else
-                      (self.metric(r, metric) is None, -(self.metric(r, metric) or 0), r.key))
+        if metric == 'name':
+            rows.sort(key=lambda row: (row.name.lower(), row.key))
+        else:
+            def by_memory(row: ProcessMemory | ApplicationMemory) -> tuple[bool, int, str]:
+                measured_bytes = self.metric(row, metric)
+                if measured_bytes is None:
+                    return True, 0, row.key
+                return False, -measured_bytes, row.key
+
+            rows.sort(key=by_memory)
         if not self.show_all:
             rows = rows[:30]
         self.rows = {r.key: r for r in rows}

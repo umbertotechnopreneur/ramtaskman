@@ -123,4 +123,5 @@ class AccountingTests(unittest.TestCase):
             row = LinuxBackend().read_process(process)
         self.assertEqual(row.rss, 1234)
         self.assertIsNone(row.pss)
+        self.assertTrue(row.measurement_access_denied)
         self.assertIn('accesso negato', row.reason)

@@ -114,6 +114,7 @@ class LinuxBackend:
 
     def read_metrics(self, process: psutil.Process, row: ProcessMemory) -> ProcessMemory | None:
         pid = row.pid
+        row.measurement_access_denied = False
         try:
             rollup = (self.proc / str(pid) / 'smaps_rollup').read_text()
             fields = parse_rollup(rollup)
@@ -123,6 +124,7 @@ class LinuxBackend:
             if any(fields[k] is None for k in ('pss', 'uss', 'swap')):
                 row.reason = message('tech_rollup_incomplete')
         except PermissionError:
+            row.measurement_access_denied = True
             row.reason = message('tech_rollup_denied')
         except (FileNotFoundError, ProcessLookupError):
             row.reason = message('tech_rollup_absent')
@@ -131,7 +133,9 @@ class LinuxBackend:
         if row.rss is None:
             try:
                 row.rss = process.memory_info().rss
-            except (psutil.AccessDenied, psutil.NoSuchProcess):
+            except (psutil.AccessDenied, PermissionError):
+                row.measurement_access_denied = True
+            except psutil.NoSuchProcess:
                 pass
         # is_running checks the creation time, invalidating psutil's cached PID on reuse.
         return row if process.is_running() else None

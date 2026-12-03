@@ -32,6 +32,27 @@ class UITests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(table.row_count, 4)
             self.assertEqual(app.sort_idx, 1)
 
+    async def test_sort_keeps_zero_before_missing_and_breaks_ties_by_key(self):
+        snap = fixture()
+        snap.processes[2].name = 'ARCHIVE'
+        snap.processes.reverse()
+        app = RamTaskManager(live=False)
+        async with app.run_test(size=(80, 24)) as pilot:
+            app.apply(snap)
+            await pilot.press('s', 's', 's')
+            await pilot.pause()
+            self.assertEqual(app.SORTS[app.sort_idx], 'swap')
+            self.assertEqual([row.name for row in app.rows.values()], ['browser', 'editor', 'protected'])
+
+            await pilot.press('g')
+            await pilot.pause()
+            self.assertEqual([row.pid for row in app.rows.values()], [100, 101, 200, 300])
+
+            await pilot.press('s', 's')
+            await pilot.pause()
+            self.assertEqual(app.SORTS[app.sort_idx], 'name')
+            self.assertEqual([row.pid for row in app.rows.values()], [200, 100, 101, 300])
+
     async def test_pause_charts_help_and_slim(self):
         app = RamTaskManager(live=False)
         self.assertTrue(app.monitoring)
@@ -67,18 +88,41 @@ class UITests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(table.row_count, 4)
 
     async def test_failure_clears_stale_values_then_recovers(self):
-        app = RamTaskManager(live=False)
-        async with app.run_test(size=(160, 48)) as pilot:
-            app.apply(fixture())
-            await pilot.pause()
-            app.show_error('procfs unavailable')
-            await pilot.pause()
-            self.assertIsNone(app.snap)
-            self.assertEqual(app.query_one('#procs', DataTable).row_count, 0)
-            self.assertIsNone(app.histories['RAM'][-1])
-            app.apply(fixture())
-            await pilot.pause()
-            self.assertEqual(app.query_one('#procs', DataTable).row_count, 3)
+        for size in ((160, 48), (80, 24)):
+            with self.subTest(size=size):
+                app = RamTaskManager(live=False, language='en')
+                async with app.run_test(size=size) as pilot:
+                    app.apply(fixture())
+                    await pilot.press('f')
+                    await pilot.pause()
+                    table = app.query_one('#procs', DataTable)
+                    inspector = app.query_one('#inspector', Static)
+                    filter_status = app.query_one('#filter-status', Static)
+                    selected_title = str(inspector.border_title)
+                    selection_counts = str(inspector.border_subtitle)
+                    filter_counts = filter_status.content.plain
+                    self.assertEqual(selected_title, 'browser')
+                    self.assertIn('3/3/3', selection_counts)
+                    self.assertIn('3 shown', filter_counts)
+
+                    app.show_error('procfs unavailable')
+                    await pilot.pause()
+                    self.assertIsNone(app.snap)
+                    self.assertIsNone(app.selected_key)
+                    self.assertEqual(table.row_count, 0)
+                    self.assertIsNone(app.histories['RAM'][-1])
+                    self.assertEqual(str(inspector.border_title), app.tr('inspector'))
+                    self.assertFalse(inspector.border_subtitle)
+                    error = app.tr('sample_error', reason='procfs unavailable')
+                    self.assertEqual(inspector.content.plain, error)
+                    self.assertEqual(filter_status.content.plain, error)
+
+                    app.apply(fixture())
+                    await pilot.pause()
+                    self.assertEqual(table.row_count, 3)
+                    self.assertEqual(str(inspector.border_title), selected_title)
+                    self.assertEqual(str(inspector.border_subtitle), selection_counts)
+                    self.assertEqual(filter_status.content.plain, filter_counts)
 
     async def test_windows_snapshot_defaults_to_uss_without_pss_or_swap(self):
         from ramtaskman.backends.psutil_backend import PsutilBackend

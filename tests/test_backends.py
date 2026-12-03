@@ -50,6 +50,7 @@ class BackendTests(unittest.TestCase):
         row = PsutilBackend('windows').read_process(p)
         self.assertEqual(row.rss, 1000)
         self.assertIsNone(row.uss)
+        self.assertTrue(row.measurement_access_denied)
         self.assertIn('accesso negato', row.reason)
 
     def test_full_read_recovers_after_denied_basic_rss(self):
@@ -57,14 +58,41 @@ class BackendTests(unittest.TestCase):
         p.memory_info.side_effect = psutil.AccessDenied(42)
         row = PsutilBackend('windows').read_process(p)
         self.assertEqual((row.rss, row.uss), (1000, 600))
+        self.assertFalse(row.measurement_access_denied)
         self.assertIsNone(row.reason)
 
         p.memory_full_info.side_effect = psutil.AccessDenied(42)
         row = PsutilBackend('windows').read_process(p)
         self.assertIsNone(row.rss)
         self.assertIsNone(row.uss)
+        self.assertTrue(row.measurement_access_denied)
         self.assertIn('RSS:', row.reason)
         self.assertIn('USS:', row.reason)
+
+    def test_backoff_uses_actual_denial_and_keeps_retry_state_out_of_json(self):
+        for failure in (psutil.AccessDenied(42), PermissionError(), OSError(), NotImplementedError()):
+            denied = isinstance(failure, (psutil.AccessDenied, PermissionError))
+            with self.subTest(failure=type(failure).__name__):
+                p = process()
+                p.memory_full_info.side_effect = failure
+                backend = PsutilBackend('windows')
+                collector = Collector(backend=backend, max_measurements=1, measurement_backoff=True)
+                with patch.object(backend, 'read_system', return_value=fixture().system), \
+                     patch('psutil.process_iter', return_value=[p]), \
+                     patch('psutil.cpu_percent', return_value=0), \
+                     patch('ramtaskman.collector.time.monotonic', return_value=0):
+                    first = collector.sample()
+                    collector.sample()
+                    third = collector.sample()
+
+                row = first.processes[0]
+                self.assertEqual(row.measurement_access_denied, denied)
+                self.assertEqual(row.rss, 1000)
+                self.assertIsNone(row.uss)
+                expected_reason = 'tech_uss_denied' if denied else 'tech_uss_missing'
+                self.assertEqual(row.reason.key, expected_reason)
+                self.assertEqual(third.measurement_attempted, 0 if denied else 1)
+                self.assertNotIn('measurement_access_denied', to_dict(first)['processes'][0])
 
     def test_mac_uses_uid_and_retains_missing_metrics(self):
         p = process()

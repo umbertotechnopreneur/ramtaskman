@@ -66,20 +66,31 @@ class PsutilBackend:
         return row if process.is_running() else None
 
     def read_metrics(self, process: psutil.Process, row: ProcessMemory) -> ProcessMemory | None:
+        row.measurement_access_denied = False
+        rss_reason = None
         try:
             basic = process.memory_info()
             row.rss = basic.rss
-        except psutil.AccessDenied:
-            row.reason = message('tech_rss_denied')
+        except (psutil.AccessDenied, PermissionError):
+            row.measurement_access_denied = True
+            rss_reason = message('tech_rss_denied')
         try:
             full = process.memory_full_info()
+        except (psutil.AccessDenied, PermissionError):
+            row.measurement_access_denied = True
+            uss_reason = message('tech_uss_denied')
+        except (OSError, NotImplementedError):
+            uss_reason = message('tech_uss_missing')
+        else:
             row.rss = full.rss
             row.uss = getattr(full, 'uss', None)
             # A successful full read also recovers RSS after a denied basic read.
-            row.reason = message('tech_uss_missing') if row.uss is None else None
-        except (psutil.AccessDenied, OSError, NotImplementedError):
-            uss_reason = message('tech_uss_denied')
-            row.reason = message('tech_reasons_join', first=row.reason, second=uss_reason) if row.reason else uss_reason
+            row.measurement_access_denied = False
+            rss_reason = None
+            uss_reason = message('tech_uss_missing') if row.uss is None else None
+        row.reason = rss_reason or uss_reason
+        if rss_reason and uss_reason:
+            row.reason = message('tech_reasons_join', first=rss_reason, second=uss_reason)
         # Do not use full.vms, full.private or full.pagefile as resident private RAM or swap.
         # PSS / Swap / SwapPSS intentionally stay None: backend capabilities explain why.
         return row if process.is_running() else None

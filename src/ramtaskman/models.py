@@ -25,6 +25,10 @@ class ProcessMemory:
     app_source: str | None = None
     breakdown: dict[str, int | None] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        # Retry policy uses this only during collection. Keep it out of snapshot serialization.
+        self.measurement_access_denied: bool = False
+
     @property
     def key(self) -> str:
         """Distinguish a reused PID from the process that previously owned it."""

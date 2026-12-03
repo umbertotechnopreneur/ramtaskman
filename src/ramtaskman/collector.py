@@ -185,13 +185,14 @@ class Collector:
                 if measured is None:
                     skipped += 1
                 else:
-                    denied = bool(measured.reason and 'accesso negato' in measured.reason.casefold())
-                    self._record_cost(key, time.monotonic() - measurement_start, denied)
+                    elapsed = time.monotonic() - measurement_start
+                    self._record_cost(key, elapsed, measured.measurement_access_denied)
                     rows.append(measured)
             except (psutil.AccessDenied, PermissionError):
                 self._record_cost(key, time.monotonic() - measurement_start, True)
                 row.rss = row.pss = row.uss = row.swap = row.swap_pss = None
                 row.breakdown = {}
+                row.measurement_access_denied = True
                 row.reason = message('tech_measurement_denied')
                 rows.append(row)
             except (psutil.NoSuchProcess, psutil.ZombieProcess, FileNotFoundError, ProcessLookupError):
